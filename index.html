@@ -1,152 +1,179 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CodePractice — منصة تدريب أسئلة البرمجة</title>
-  <link rel="stylesheet" href="css/style.css" />
-</head>
-<body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <span class="logo-dot"></span>
-        <h1>CodePractice</h1>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodePractice — منصة تدريب أسئلة البرمجة</title>
+    <link rel="icon" type="image/png" href="assests/icons/icon.png" />
+    <link rel="apple-touch-icon" href="assests/icons/icon.png" />
+    <meta name="theme-color" content="#0f131a" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <span class="logo-dot"></span>
+          <h1>CodePractice</h1>
+        </div>
+        <nav class="nav-tabs" aria-label="التنقل الرئيسي">
+          <button class="nav-btn active" data-view="dashboard">
+            لوحة المتابعة
+          </button>
+          <button class="nav-btn" data-view="bank">بنك الأسئلة</button>
+          <button class="nav-btn" data-view="quiz">اختبار مخصص</button>
+        </nav>
       </div>
-      <nav class="nav-tabs" aria-label="التنقل الرئيسي">
-        <button class="nav-btn active" data-view="dashboard">لوحة المتابعة</button>
-        <button class="nav-btn" data-view="bank">بنك الأسئلة</button>
-        <button class="nav-btn" data-view="quiz">اختبار مخصص</button>
-      </nav>
-    </div>
-  </header>
+    </header>
 
-  <main class="container main-content">
-    <!-- Dashboard View -->
-    <section id="view-dashboard" class="view active">
-      <div class="section-head">
-        <h2>لوحة المتابعة</h2>
-        <button id="btn-reset-progress" class="btn btn-danger-outline">إعادة تعيين التقدم</button>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span class="stat-label">إجمالي الأسئلة المحلولة</span>
-          <strong id="stat-solved" class="stat-value">0</strong>
+    <main class="container main-content">
+      <!-- Dashboard View -->
+      <section id="view-dashboard" class="view active">
+        <div class="section-head">
+          <h2>لوحة المتابعة</h2>
+          <button id="btn-reset-progress" class="btn btn-danger-outline">
+            إعادة تعيين التقدم
+          </button>
         </div>
-        <div class="stat-card success">
-          <span class="stat-label">الإجابات الصحيحة</span>
-          <strong id="stat-correct" class="stat-value">0</strong>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">إجمالي الأسئلة المحلولة</span>
+            <strong id="stat-solved" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card success">
+            <span class="stat-label">الإجابات الصحيحة</span>
+            <strong id="stat-correct" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card danger">
+            <span class="stat-label">الإجابات الخاطئة</span>
+            <strong id="stat-wrong" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card accent">
+            <span class="stat-label">نسبة التقدم</span>
+            <strong id="stat-percent" class="stat-value">0%</strong>
+          </div>
         </div>
-        <div class="stat-card danger">
-          <span class="stat-label">الإجابات الخاطئة</span>
-          <strong id="stat-wrong" class="stat-value">0</strong>
-        </div>
-        <div class="stat-card accent">
-          <span class="stat-label">نسبة التقدم</span>
-          <strong id="stat-percent" class="stat-value">0%</strong>
-        </div>
-      </div>
 
-      <div class="panel">
-        <h3>التقدم حسب الوحدات</h3>
-        <div id="unit-progress-list" class="unit-progress-list"></div>
-      </div>
+        <div class="panel">
+          <h3>التقدم حسب الوحدات</h3>
+          <div id="unit-progress-list" class="unit-progress-list"></div>
+        </div>
 
-      <div class="panel">
-        <h3>آخر الاختبارات</h3>
-        <div id="recent-quizzes-list" class="recent-list">
-          <p class="muted">لا توجد اختبارات مسجلة بعد.</p>
+        <div class="panel">
+          <h3>آخر الاختبارات</h3>
+          <div id="recent-quizzes-list" class="recent-list">
+            <p class="muted">لا توجد اختبارات مسجلة بعد.</p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Question Bank View -->
-    <section id="view-bank" class="view">
-      <div class="section-head">
-        <h2>بنك الأسئلة (تدريب مباشر)</h2>
-        <span id="bank-count" class="badge">0 سؤال</span>
-      </div>
-      <div class="panel filters-grid">
-        <div class="field">
-          <label for="bank-subject">المادة (Subject)</label>
-          <select id="bank-subject"></select>
+      <!-- Question Bank View -->
+      <section id="view-bank" class="view">
+        <div class="section-head">
+          <h2>بنك الأسئلة (تدريب مباشر)</h2>
+          <span id="bank-count" class="badge">0 سؤال</span>
         </div>
-        <div class="field">
-          <label for="bank-unit">الوحدة (Unit)</label>
-          <select id="bank-unit"></select>
-        </div>
-        <div class="field">
-          <label for="bank-type">نوع السؤال (Type)</label>
-          <select id="bank-type">
-            <option value="all">الكل (All)</option>
-            <option value="mcq">اختيار من متعدد (MCQ)</option>
-            <option value="true_false">صح / خطأ (True/False)</option>
-            <option value="complete">أكمل (Complete)</option>
-            <option value="essay">مقالي (Essay)</option>
-          </select>
-        </div>
-      </div>
-      <div id="bank-questions" class="questions-stack"></div>
-    </section>
-
-    <!-- Custom Quiz View -->
-    <section id="view-quiz" class="view">
-      <div id="quiz-setup" class="panel">
-        <h2>إنشاء اختبار مخصص</h2>
-        <div class="filters-grid">
+        <div class="panel filters-grid">
           <div class="field">
-            <label for="quiz-subject">المادة</label>
-            <select id="quiz-subject"></select>
+            <label for="bank-subject">المادة (Subject)</label>
+            <select id="bank-subject"></select>
           </div>
           <div class="field">
-            <label for="quiz-unit">الوحدة</label>
-            <select id="quiz-unit"></select>
+            <label for="bank-unit">الوحدة (Unit)</label>
+            <select id="bank-unit"></select>
           </div>
           <div class="field">
-            <label for="quiz-type">نوع الأسئلة</label>
-            <select id="quiz-type">
+            <label for="bank-type">نوع السؤال (Type)</label>
+            <select id="bank-type">
               <option value="all">الكل (All)</option>
-              <option value="mcq">MCQ</option>
-              <option value="true_false">True / False</option>
-              <option value="complete">Complete</option>
-              <option value="essay">Essay</option>
+              <option value="mcq">اختيار من متعدد (MCQ)</option>
+              <option value="true_false">صح / خطأ (True/False)</option>
+              <option value="complete">أكمل (Complete)</option>
+              <option value="essay">مقالي (Essay)</option>
             </select>
           </div>
-          <div class="field">
-            <label for="quiz-count">عدد الأسئلة</label>
-            <input type="number" id="quiz-count" min="1" max="200" value="15" />
+        </div>
+        <div id="bank-questions" class="questions-stack"></div>
+      </section>
+
+      <!-- Custom Quiz View -->
+      <section id="view-quiz" class="view">
+        <div id="quiz-setup" class="panel">
+          <h2>إنشاء اختبار مخصص</h2>
+          <div class="filters-grid">
+            <div class="field">
+              <label for="quiz-subject">المادة</label>
+              <select id="quiz-subject"></select>
+            </div>
+            <div class="field">
+              <label for="quiz-unit">الوحدة</label>
+              <select id="quiz-unit"></select>
+            </div>
+            <div class="field">
+              <label for="quiz-type">نوع الأسئلة</label>
+              <select id="quiz-type">
+                <option value="all">الكل (All)</option>
+                <option value="mcq">MCQ</option>
+                <option value="true_false">True / False</option>
+                <option value="complete">Complete</option>
+                <option value="essay">Essay</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="quiz-count">عدد الأسئلة</label>
+              <input
+                type="number"
+                id="quiz-count"
+                min="1"
+                max="200"
+                value="15"
+              />
+            </div>
+            <div class="field">
+              <label for="quiz-duration">المدة (دقائق، 0 = غير محدود)</label>
+              <input
+                type="number"
+                id="quiz-duration"
+                min="0"
+                max="180"
+                value="15"
+              />
+            </div>
           </div>
-          <div class="field">
-            <label for="quiz-duration">المدة (دقائق، 0 = غير محدود)</label>
-            <input type="number" id="quiz-duration" min="0" max="180" value="15" />
+          <div class="actions-row">
+            <button id="btn-start-quiz" class="btn btn-primary">
+              بدء الاختبار الآن
+            </button>
           </div>
         </div>
-        <div class="actions-row">
-          <button id="btn-start-quiz" class="btn btn-primary">بدء الاختبار الآن</button>
-        </div>
-      </div>
 
-      <div id="quiz-active" class="hidden">
-        <div class="panel quiz-bar">
-          <div id="quiz-meta"></div>
-          <div id="quiz-timer" class="timer-pill">غير محدود</div>
-          <button id="btn-submit-quiz" class="btn btn-primary">إنهاء وتسليم الاختبار</button>
+        <div id="quiz-active" class="hidden">
+          <div class="panel quiz-bar">
+            <div id="quiz-meta"></div>
+            <div id="quiz-timer" class="timer-pill">غير محدود</div>
+            <button id="btn-submit-quiz" class="btn btn-primary">
+              إنهاء وتسليم الاختبار
+            </button>
+          </div>
+          <div id="quiz-questions" class="questions-stack"></div>
         </div>
-        <div id="quiz-questions" class="questions-stack"></div>
-      </div>
 
-      <div id="quiz-results" class="panel hidden">
-        <h2>نتيجة الاختبار</h2>
-        <div id="quiz-results-summary" class="stats-grid"></div>
-        <div class="actions-row">
-          <button id="btn-new-quiz" class="btn btn-primary">اختبار جديد</button>
-          <button id="btn-view-dashboard" class="btn btn-outline">العودة للوحة المتابعة</button>
+        <div id="quiz-results" class="panel hidden">
+          <h2>نتيجة الاختبار</h2>
+          <div id="quiz-results-summary" class="stats-grid"></div>
+          <div class="actions-row">
+            <button id="btn-new-quiz" class="btn btn-primary">
+              اختبار جديد
+            </button>
+            <button id="btn-view-dashboard" class="btn btn-outline">
+              العودة للوحة المتابعة
+            </button>
+          </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
-  <script src="data/questions.js"></script>
-  <script src="js/app.js"></script>
-</body>
+    <script src="data/questions.js"></script>
+    <script src="js/app.js"></script>
+  </body>
 </html>
